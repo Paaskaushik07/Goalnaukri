@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+header{
+background:#0a66c2;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+button{
+background:#0a66c2;
+color:white;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004182;
+}
+
+input, select, textarea{
+width:100%;
+padding:10px;
+margin:5px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.jobs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.admin{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-top:20px;
+display:none;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:10px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Job Portal</h1>
+<p>Government & Private Job Updates</p>
+</header>
+
+<div class="container">
+
+<button onclick="toggleAdmin()">Admin Panel</button>
+
+<input type="text" id="search" placeholder="Search jobs..." onkeyup="searchJobs()">
+
+<!-- ADMIN PANEL -->
+<div class="admin" id="adminPanel">
+
+<h2>Add Job</h2>
+
+<input type="text" id="title" placeholder="Job Title">
+
+<input type="text" id="company" placeholder="Company Name">
+
+<select id="category">
+<option>Government</option>
+<option>Private</option>
+<option>10th Pass</option>
+<option>12th Pass</option>
+<option>Graduate</option>
+</select>
+
+<input type="text" id="qualification" placeholder="Qualification">
+
+<input type="text" id="lastDate" placeholder="Last Date">
+
+<textarea id="description" placeholder="Description"></textarea>
+
+<button onclick="addJob()">Add Job</button>
+
+</div>
+
+<!-- JOB LIST -->
+<div class="jobs" id="jobList"></div>
+
+</div>
+
+<footer>
+© 2026 Job Portal
+</footer>
+
+<script>
+
+// Load jobs from local storage
+let jobs = JSON.parse(localStorage.getItem("jobs")) || [
+
+{
+title:"Railway Recruitment",
+company:"Indian Railways",
+category:"Government",
+qualification:"10th Pass",
+lastDate:"30 Jan 2026",
+description:"Railway job opportunity"
+},
+
+{
+title:"Software Developer",
+company:"Infosys",
+category:"Private",
+qualification:"Graduate",
+lastDate:"Open",
+description:"IT company job"
+}
+
+];
+
+// Show jobs
+function displayJobs(list){
+
+let jobList = document.getElementById("jobList");
+jobList.innerHTML="";
+
+list.forEach(job=>{
+
+jobList.innerHTML += `
+
+<div class="card">
+
+<h3>${job.title}</h3>
+
+<p><b>Company:</b> ${job.company}</p>
+
+<p><b>Category:</b> ${job.category}</p>
+
+<p><b>Qualification:</b> ${job.qualification}</p>
+
+<p><b>Last Date:</b> ${job.lastDate}</p>
+
+<p>${job.description}</p>
+
+<button>Apply Now</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+// Add job
+function addJob(){
+
+let job = {
+
+title:document.getElementById("title").value,
+company:document.getElementById("company").value,
+category:document.getElementById("category").value,
+qualification:document.getElementById("qualification").value,
+lastDate:document.getElementById("lastDate").value,
+description:document.getElementById("description").value
+
+};
+
+jobs.push(job);
+
+localStorage.setItem("jobs", JSON.stringify(jobs));
+
+displayJobs(jobs);
+
+alert("Job Added!");
+
+}
+
+// Search job
+function searchJobs(){
+
+let text = document.getElementById("search").value.toLowerCase();
+
+let filtered = jobs.filter(job =>
+job.title.toLowerCase().includes(text) ||
+job.company.toLowerCase().includes(text) ||
+job.category.toLowerCase().includes(text)
+);
+
+displayJobs(filtered);
+
+}
+
+// Toggle admin panel
+function toggleAdmin(){
+
+let panel = document.getElementById("adminPanel");
+
+panel.style.display = panel.style.display === "none" ? "block" : "none";
+
+}
+
+// First load
+displayJobs(jobs);
+
+</script>
+
+</body>
+</html>
